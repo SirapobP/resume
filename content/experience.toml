@@ -1,11 +1,13 @@
 [[experience]]
-role = "Application Developer Intern"
+role = "Application Developer Intern (API Platform)"
 company = "ExxonMobil"
-period = "Jun 2026 - Present"
+period = "Jun 2026 - Nov 2026"
 location = "Bangkok, Thailand · On-site"
 highlights = [
-  "Developed a **Terraform** codebase and managed state configurations to provision and continuously update thousands of **Confluent Cloud (Apache Kafka)** resources—including service accounts, schemas, topics, and ACLs/RBAC—across multiple environments.",
-  "Built multi-stage **GitHub Actions** CI/CD workflows to automate plan checks and infrastructure deployments, reducing manual restoration overhead and configuration drift."
+  "Architected modular **Terraform Enterprise** workspaces driven by **YAML** manifests to declaratively provision thousands of **Confluent Cloud (Apache Kafka)** topics, schemas, service accounts, and ACLs/RBAC.",
+  "Engineered **TypeScript** HCL-to-YAML parsers and Terraform `moved` block generators to migrate legacy production Kafka and Schema Registry resources into Terraform state with a zero-diff plan and zero downtime.",
+  "Built **GitOps** automation with **GitHub Actions** and **Octokit (GitHub REST API)** for the internal self-service portal, automating change-matrix plans, PR summaries, policy-based auto-approvals, deployments, and DB sync.",
+  "Built **AI Gateway** monitoring dashboards, alerting, and scheduled **AI Model Catalog** notifications, while gaining exposure to **Azure APIM**, **Key Vault**, **Azure Functions**, and **Azure Workbooks**."
 ]
 
 [[experience]]
@@ -24,6 +26,5 @@ company = "Kasetsart University"
 period = "Jun 2025 - Jul 2025"
 location = "Bangkok, Thailand · Remote"
 highlights = [
-  "Collaborated with the development team to redesign the Department of Computer Engineering website, improving information layout and mobile responsiveness.",
-  "Developed custom **WordPress** page templates and reusable UI components (including the SKE program overview) using **PHP** and **Tailwind CSS**."
+  "Redesigned the Department of Computer Engineering website with custom **WordPress** page templates and reusable **PHP** and **Tailwind CSS** components, improving layout and mobile responsiveness."
 ]

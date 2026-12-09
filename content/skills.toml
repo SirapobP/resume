@@ -1,14 +1,14 @@
 [[skills]]
 category = "Programming Languages"
-items = "Go, Python, TypeScript/JavaScript, Rust, C#, Java, SQL, PHP"
+items = "Go, Python, TypeScript/JavaScript, C#, Java, SQL, PHP"
 
 [[skills]]
 category = "Frameworks & Libraries"
-items = "Gin (Go), Django, Rocket (Rust), .NET, Vue.js, Nuxt, React, Tailwind CSS, PyTorch"
+items = "Gin (Go), Django, .NET, Vue.js, Nuxt, React, Tailwind CSS"
 
 [[skills]]
 category = "Cloud, DevOps & Databases"
-items = "Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, PostgreSQL, MySQL, Redis, MongoDB, Git"
+items = "Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, PostgreSQL, MySQL, Redis, MongoDB, Git, Azure, AWS"
 
 [[skills]]
 category = "Testing & Tools"

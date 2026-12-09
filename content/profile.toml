@@ -1,6 +1,6 @@
 name = "SIRAPOB PHASUT"
 title = "Software Engineer"
-location = "Samut Prakan, Thailand"
+location = "Bangkok, Thailand"
 
 [[contacts]]
 icon = "assets/email.svg"
@@ -12,17 +12,17 @@ enabled = true
 [[contacts]]
 icon = "assets/tel.svg"
 alt = "Phone"
-text = "(+66)86 305 7329"
+text = "(+66) 86 305 7329"
 enabled = true
 
 [[contacts]]
 icon = "assets/linkedin.svg"
 alt = "LinkedIn"
-text = "[Sirapob Phasut](https://www.linkedin.com/in/sirapob-phasut-ba5649323/)"
+text = "[Sirapob Phasut](https://www.linkedin.com/in/sirapob-phasut/)"
 enabled = true
 
 [[contacts]]
 icon = "assets/github.svg"
 alt = "GitHub"
-text = "[OmegaOoh](https://github.com/OmegaOoh/)"
+text = "[SirapobP](https://github.com/SirapobP/)"
 enabled = true

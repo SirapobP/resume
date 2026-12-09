@@ -117,46 +117,81 @@ li {
 }
 
 /* Print styles */
+@page {
+    size: A4;
+    margin: 8mm 11mm;
+}
+
 @media print {
     html,
     body {
-        width: 210mm;
-        min-height: 297mm;
-        max-width: 210mm;
+        width: 100%;
         margin: 0;
         padding: 0;
         background: white !important;
         color: black !important;
-        font-size: 10pt;
+        font-size: 9pt;
+        line-height: 1.28;
     }
     .a4-print {
-        width: 190mm !important;
+        width: 100% !important;
+        max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         box-shadow: none !important;
         background: white !important;
     }
     header,
-    main,
-    section,
-    aside,
-    .break-inside,
-    .resume-block,
+    li.resume-block,
     li {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+    }
+    h2,
+    hr {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+    h2,
+    h3 {
+        margin-top: 0.1rem !important;
+        margin-bottom: 0.1rem !important;
+    }
+    header hr {
+        margin-top: 0.25rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+    ul {
+        list-style-position: outside !important;
     }
     .print-shadow-none {
         box-shadow: none !important;
     }
     .print\:text-xs {
-        font-size: 10px !important;
+        font-size: 8.25pt !important;
+        line-height: 1.25 !important;
+    }
+    .print\:text-sm {
+        font-size: 9pt !important;
+        line-height: 1.28 !important;
+    }
+    .print\:text-base {
+        font-size: 9.75pt !important;
+        line-height: 1.2 !important;
+    }
+    .print\:text-lg {
+        font-size: 11pt !important;
+        line-height: 1.15 !important;
+    }
+    .print\:text-2xl {
+        font-size: 17pt !important;
+        line-height: 1.15 !important;
     }
     .print\:space-y-1 > :not([hidden]) ~ :not([hidden]) {
-        margin-top: 0.25rem !important;
+        margin-top: 0.2rem !important;
     }
     .header-layout {
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.15rem !important;
     }
     .contact-section {
         gap: 0.5rem;

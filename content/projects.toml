@@ -1,5 +1,15 @@
 [[projects]]
-name = "KU-Work — Campus Job Board Platform"
+name = "ArchDiver: AI-Assisted Architectural Smell Analyzer"
+period = "Jan 2026 - Present"
+repository = "https://github.com/Yet-Another-Software-Team/ArchDiver"
+enabled = true
+highlights = [
+  "Co-developed (2-person final-year project) a cross-language CLI static analysis tool in **C# (.NET)** and **Python** that parses C#, Java, and Python ASTs via **Tree-sitter** into a unified dependency graph.",
+  "Integrated **ONNX Runtime** to run **GraphSAGE** graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable with unit test coverage."
+]
+
+[[projects]]
+name = "KU-Work: Campus Job Board Platform"
 period = "Aug 2025 - Nov 2025"
 repository = "https://github.com/Yet-Another-Software-Team/ku-work"
 enabled = true
@@ -10,27 +20,7 @@ highlights = [
 ]
 
 [[projects]]
-name = "ArchDiver — AI-Assisted Architectural Smell Analyzer"
-period = "Jan 2026 - Present"
-repository = "https://github.com/Yet-Another-Software-Team/ArchDiver"
-enabled = true
-highlights = [
-  "Developed a cross-language CLI static analysis tool in **C# (.NET)** and **Python** that parses C#, Java, and Python ASTs via **Tree-sitter** into a unified dependency graph.",
-  "Integrated **ONNX Runtime** to run **GraphSAGE** graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable with unit test coverage."
-]
-
-[[projects]]
-name = "Traffic Flow Analysis — Traffic Forecasting Web App"
-period = "Apr 2025"
-repository = "https://github.com/OmegaOoh/traffic-flow-analysis"
-enabled = false
-highlights = [
-  "Built a traffic analysis and forecasting web application using a **Rust (Rocket)** backend API, **MySQL**, and a **Vue.js** frontend, supported by **GitHub Actions** unit test workflows.",
-  "Trained a **PyTorch** Gated Recurrent Unit (GRU) neural network on historical vehicle count and weather data, serving model predictions from the Rust backend via **LibTorch (`tch-rs`)**."
-]
-
-[[projects]]
-name = "KU-Tangtee — Campus Event & Activity Hub"
+name = "KU-Tangtee: Campus Event & Activity Hub"
 period = "Oct 2024 - Dec 2024"
 repository = "https://github.com/OmegaOoh/ku-tangtee"
 enabled = false

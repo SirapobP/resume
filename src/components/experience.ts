@@ -23,7 +23,7 @@ export function renderExperience(
 
       const locAttrs = interactive ? ` data-exp-location="${expIdx}"` : "";
       const locationLine = e.location
-        ? `\n                                    <p class="text-xs text-gray-500 mb-1"${locAttrs}>${renderInlineMarkdown(
+        ? `\n                                    <p class="text-xs text-gray-500 mb-1 print:mb-0.5"${locAttrs}>${renderInlineMarkdown(
             e.location
           )}</p>`
         : "";
@@ -37,7 +37,7 @@ export function renderExperience(
 
       return `                                <li class="resume-block${hiddenClass}"${itemAttrs}>
                                     <div
-                                        class="flex flex-row justify-between mb-1"
+                                        class="flex flex-row justify-between mb-1 print:mb-0"
                                     >
                                         <div>
                                             <h3
@@ -56,7 +56,7 @@ export function renderExperience(
                                         </p>
                                     </div>${locationLine}
                                     <ul
-                                        class="list-inside list-disc pl-5 mt-1 space-y-1 print:space-y-0 print:text-sm"${ulAttrs}
+                                        class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"${ulAttrs}
                                     >
 ${highlights}
                                     </ul>
@@ -67,7 +67,7 @@ ${highlights}
   const listAttrs = interactive ? ' data-experience-list="true"' : "";
 
   const bodyHtml = `                            <ul
-                                class="list-disc pl-5 space-y-4 print:space-y-2 print:text-sm"${listAttrs}
+                                class="list-outside list-disc pl-5 space-y-4 print:space-y-2 print:text-sm"${listAttrs}
                             >
 ${items}
                             </ul>`;

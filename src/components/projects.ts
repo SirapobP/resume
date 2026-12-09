@@ -30,7 +30,7 @@ export function renderProjects(
 
         const repoAttrs = interactive ? ` data-proj-repo="${projIdx}"` : "";
         repoLine = `\n                                        <span
-                                            class="pr-detail block mt-2 print:mt-1 print:text-sm"${repoAttrs}
+                                            class="pr-detail block mt-2 print:mt-0.5 print:text-sm"${repoAttrs}
                                             ><strong>Repository:</strong>
                                             ${repoRendered}
                                         </span>`;
@@ -44,7 +44,7 @@ export function renderProjects(
 
       return `                                <li class="resume-block${hiddenClass}"${itemAttrs}>
                                     <div
-                                        class="flex flex-row justify-between mb-2"
+                                        class="flex flex-row justify-between mb-2 print:mb-0.5"
                                     >
                                         <h3
                                             class="text-lg font-bold text-gray-800 print:text-base"${nameAttrs}
@@ -58,7 +58,7 @@ export function renderProjects(
                                         </p>
                                     </div>
                                     <ul
-                                        class="list-inside list-disc pl-5 mt-1 space-y-1 print:space-y-0 print:text-sm"${ulAttrs}
+                                        class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"${ulAttrs}
                                     >
 ${highlights}${repoLine}
                                     </ul>
@@ -68,7 +68,7 @@ ${highlights}${repoLine}
 
   const listAttrs = interactive ? ' data-projects-list="true"' : "";
 
-  const bodyHtml = `                            <ul class="space-y-6 print:space-y-1"${listAttrs}>
+  const bodyHtml = `                            <ul class="space-y-6 print:space-y-1.5"${listAttrs}>
 ${items}
                             </ul>`;
 

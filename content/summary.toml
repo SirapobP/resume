@@ -1,12 +1,4 @@
 # Default Summary: Tuned for Fresh Grad Backend / Cloud / DevOps / Software Engineer roles
 content = """
-Final-year Software and Knowledge Engineering student at Kasetsart University and Application Developer Intern at ExxonMobil. Hands-on experience automating cloud infrastructure and event-streaming platforms (**Terraform**, **Confluent Kafka**, **GitHub Actions**) and building backend and full-stack web applications (**Go/Gin**, **Python/Django**, **Vue/Nuxt**, **PostgreSQL**, **Redis**). Grounded in software design principles, automated testing, and collaborative Agile delivery.
+Final-year Software and Knowledge Engineering student at Kasetsart University and former Application Developer Intern at ExxonMobil. Experienced in cloud infrastructure and event streaming (**Terraform**, **Confluent Kafka**, **GitHub Actions**) and backend/full-stack apps (**Go/Gin**, **Python/Django**, **Vue/Nuxt**, **PostgreSQL**, **Redis**). Grounded in software design, automated testing, and Agile delivery, focused on shipping scalable, maintainable software with fit-for-purpose tools.
 """
-
-# Optional variants you can copy into `content` above or use in Resume Studio (customize.html):
-#
-# [Full-Stack Software Engineer Variant]
-# Final-year Software and Knowledge Engineering student at Kasetsart University and Application Developer Intern at ExxonMobil. Experienced in building end-to-end web applications (**Go/Gin**, **Django**, **Vue/Nuxt**, **PostgreSQL**, **Redis**) and automating cloud deployments (**Terraform**, **Confluent Kafka**, **GitHub Actions**, **Docker**). Focused on clean architecture, automated testing, and Agile team delivery.
-#
-# [AI & Systems Engineering Variant]
-# Final-year Software and Knowledge Engineering student at Kasetsart University and Application Developer Intern at ExxonMobil. Experienced in integrating machine learning models into backend and CLI systems (**PyTorch**, **ONNX Runtime**, **Rust/Rocket**, **C#/.NET**) alongside cloud infrastructure automation (**Terraform**, **Confluent Kafka**, **GitHub Actions**).
