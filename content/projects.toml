@@ -5,7 +5,7 @@ repository = "https://github.com/Yet-Another-Software-Team/ArchDiver"
 enabled = true
 highlights = [
   "Co-developed (2-person final-year project) a cross-language CLI static analysis tool in **C# (.NET)** and **Python** that parses C#, Java, and Python ASTs via **Tree-sitter** into a unified dependency graph.",
-  "Integrated **ONNX Runtime** to run **GraphSAGE** graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable with unit test coverage."
+  "Integrated **ONNX Runtime** to run **GraphSAGE** graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable."
 ]
 
 [[projects]]
@@ -14,9 +14,8 @@ period = "Aug 2025 - Nov 2025"
 repository = "https://github.com/Yet-Another-Software-Team/ku-work"
 enabled = true
 highlights = [
-  "Coordinated a 4-person team to build a full-stack job-seeking platform using **Go (Gin, GORM)**, **Nuxt (Vue.js)**, **PostgreSQL**, and **Docker Compose**.",
-  "Implemented RESTful backend APIs and authentication workflows supporting **JWT**, **Google OAuth 2.0**, and **Redis**-backed session management and rate limiting.",
-  "Managed Agile sprint planning, conducted pull request code reviews, and resolved static security findings flagged by **`gosec`** in CI pipelines."
+  "Built RESTful backend APIs and authentication workflows in **Go (Gin, GORM)** and **PostgreSQL** supporting **JWT**, **Google OAuth 2.0**, and **Redis**-backed session management and rate limiting.",
+  "Containerized the **Go**, **Nuxt (Vue.js)**, **PostgreSQL**, and **Redis** stack with **Docker Compose**, conducted pull request code reviews across a 4-person team, and resolved static security findings flagged by **`gosec`** in CI pipelines."
 ]
 
 [[projects]]

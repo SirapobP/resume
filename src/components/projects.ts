@@ -1,5 +1,6 @@
 import type { ProjectsData } from "../types/resume";
 import { renderInlineMarkdown } from "../utils/markdown";
+import { getHighlightText } from "../utils/versions";
 import { renderSectionWrapper } from "./section";
 
 export function renderProjects(
@@ -12,11 +13,15 @@ export function renderProjects(
     .map((p, projIdx) => {
       const highlights = p.highlights
         .map((h, hIdx) => {
+          const text = getHighlightText(h);
+          const isHidden =
+            interactive && typeof h !== "string" && h.enabled === false;
+          const hiddenClass = isHidden ? ' class="hidden"' : "";
           const hAttrs = interactive
-            ? ` data-proj-highlight="${projIdx}-${hIdx}"`
+            ? ` data-proj-highlight="${projIdx}-${hIdx}"${hiddenClass}`
             : "";
           return `                                        <li${hAttrs}>
-                                            ${renderInlineMarkdown(h)}
+                                            ${renderInlineMarkdown(text)}
                                         </li>`;
         })
         .join("\n");

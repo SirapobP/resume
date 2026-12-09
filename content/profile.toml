@@ -5,7 +5,7 @@ location = "Bangkok, Thailand"
 [[contacts]]
 icon = "assets/email.svg"
 alt = "Email"
-text = "sirapob.phasut@gmail.com"
+text = "[sirapob.phasut@gmail.com](mailto:sirapob.phasut@gmail.com)"
 select_all = true
 enabled = true
 

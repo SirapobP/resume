@@ -17,6 +17,44 @@
     <body
         class="text-gray-900 font-sans bg-gray-100 print:bg-white print:text-black antialiased"
     >
+        <nav
+            aria-label="Resume versions"
+            class="print:hidden mx-auto mt-3 px-3 py-2 bg-white/95 backdrop-blur border border-slate-200/90 shadow-sm rounded-lg flex flex-wrap items-center justify-between gap-2"
+            style="width: 80vw"
+        >
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-1.5">
+                    Version
+                </span>
+                    <a
+                        href="index.html"
+                        class="px-3 py-1.5 rounded-md text-xs transition-colors whitespace-nowrap bg-slate-900 text-white font-semibold shadow-xs" aria-current="page" title="Balanced general resume covering Backend SWE and Platform Engineering"
+                    >
+                        General
+                    </a>
+                    <a
+                        href="sre.html"
+                        class="px-3 py-1.5 rounded-md text-xs transition-colors whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium" title="Tailored for Platform, Cloud, DevOps, and SRE roles (IaC, Kafka, GitOps, Azure)"
+                    >
+                        Platform / SRE
+                    </a>
+            </div>
+            <div class="flex items-center gap-2">
+                <a
+                    href="customize.html"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-colors whitespace-nowrap"
+                >
+                    Tailor in Studio
+                </a>
+                <button
+                    type="button"
+                    onclick="window.print()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xs transition-colors whitespace-nowrap cursor-pointer"
+                >
+                    Print / PDF
+                </button>
+            </div>
+        </nav>
         <div
             class="a4-print mx-auto my-4 p-6 bg-white shadow-lg rounded-lg print:shadow-none print:rounded-none print:p-2 print:m-0 print:max-w-full print:w-full print:text-xs"
             style="width: 80vw"
@@ -48,7 +86,7 @@
                                     alt="Email"
                                     class="w-5 h-5 inline align-middle print:w-4 print:h-4"
                                 />
-                                <span class="select-all">sirapob.phasut@gmail.com</span>
+                                <a href="mailto:sirapob.phasut@gmail.com" class="text-blue-600 underline">sirapob.phasut@gmail.com</a>
                             </p>
                             <p
                                 class="flex items-center gap-2 text-gray-700 print:text-sm"
@@ -101,7 +139,7 @@
                                 class="mb-3 border-[1.5px] border-gray-400 rounded print:mb-1"
                             />
                             <p class="print:text-sm">
-                                Final-year Software and Knowledge Engineering student at Kasetsart University and former Application Developer Intern at ExxonMobil. Experienced in cloud infrastructure and event streaming (<strong>Terraform</strong>, <strong>Confluent Kafka</strong>, <strong>GitHub Actions</strong>) and backend/full-stack apps (<strong>Go/Gin</strong>, <strong>Python/Django</strong>, <strong>Vue/Nuxt</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>). Grounded in software design, automated testing, and Agile delivery, focused on shipping scalable, maintainable software with fit-for-purpose tools.
+                                Final-year Software and Knowledge Engineering student at Kasetsart University (<strong>Graduating May 2027</strong>) and former Application Developer Intern at ExxonMobil. Experienced in cloud infrastructure and event streaming (<strong>Terraform</strong>, <strong>Confluent Kafka</strong>, <strong>GitHub Actions</strong>, <strong>Azure</strong>) alongside backend and full-stack development (<strong>Go/Gin</strong>, <strong>C#/.NET</strong>, <strong>Python</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>).
                             </p>
                         </div>
                         <div class="break-inside resume-block">
@@ -122,11 +160,15 @@
                                 </li>
                                 <li>
                                     <strong>Frameworks &amp; Libraries: </strong>
-                                    <span>Gin (Go), Django, .NET, Vue.js, Nuxt, React, Tailwind CSS</span>
+                                    <span>Gin (Go), .NET, Django, Vue.js, Nuxt, React, Tailwind CSS</span>
                                 </li>
                                 <li>
-                                    <strong>Cloud, DevOps &amp; Databases: </strong>
-                                    <span>Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, PostgreSQL, MySQL, Redis, MongoDB, Git, Azure, AWS</span>
+                                    <strong>Cloud &amp; DevOps: </strong>
+                                    <span>Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, Azure, AWS, Git</span>
+                                </li>
+                                <li>
+                                    <strong>Databases: </strong>
+                                    <span>PostgreSQL, Redis, MySQL, MongoDB</span>
                                 </li>
                                 <li>
                                     <strong>Languages: </strong>
@@ -156,7 +198,7 @@
                                             >
                                                 Application Developer Intern (API Platform)
                                             </h3>
-                                            <span class="text-gray-600 text-sm font-medium"> — <span>ExxonMobil</span></span>
+                                            <span class="text-gray-600 text-sm font-medium"> - <span>ExxonMobil</span></span>
                                         </div>
                                         <p
                                             class="text-sm text-gray-700 print:text-sm font-medium"
@@ -178,7 +220,7 @@
                                             Built <strong>GitOps</strong> automation with <strong>GitHub Actions</strong> and <strong>Octokit (GitHub REST API)</strong> for the internal self-service portal, automating change-matrix plans, PR summaries, policy-based auto-approvals, deployments, and DB sync.
                                         </li>
                                         <li>
-                                            Built <strong>AI Gateway</strong> monitoring dashboards, alerting, and scheduled <strong>AI Model Catalog</strong> notifications, while gaining exposure to <strong>Azure APIM</strong>, <strong>Key Vault</strong>, <strong>Azure Functions</strong>, and <strong>Azure Workbooks</strong>.
+                                            Built <strong>AI Gateway</strong> monitoring dashboards and alerting by querying <strong>Azure APIM</strong> logs in <strong>Azure Workbooks</strong>, and built scheduled <strong>AI Model Catalog</strong> notifications backed by <strong>Azure Functions</strong> and <strong>Key Vault</strong>.
                                         </li>
                                     </ul>
                                 </li>
@@ -192,7 +234,7 @@
                                             >
                                                 Teaching Assistant
                                             </h3>
-                                            <span class="text-gray-600 text-sm font-medium"> — <span>Kasetsart University</span></span>
+                                            <span class="text-gray-600 text-sm font-medium"> - <span>Kasetsart University</span></span>
                                         </div>
                                         <p
                                             class="text-sm text-gray-700 print:text-sm font-medium"
@@ -222,7 +264,7 @@
                                             >
                                                 Web Developer Intern
                                             </h3>
-                                            <span class="text-gray-600 text-sm font-medium"> — <span>Kasetsart University</span></span>
+                                            <span class="text-gray-600 text-sm font-medium"> - <span>Kasetsart University</span></span>
                                         </div>
                                         <p
                                             class="text-sm text-gray-700 print:text-sm font-medium"
@@ -273,7 +315,7 @@
                                             Co-developed (2-person final-year project) a cross-language CLI static analysis tool in <strong>C# (.NET)</strong> and <strong>Python</strong> that parses C#, Java, and Python ASTs via <strong>Tree-sitter</strong> into a unified dependency graph.
                                         </li>
                                         <li>
-                                            Integrated <strong>ONNX Runtime</strong> to run <strong>GraphSAGE</strong> graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable with unit test coverage.
+                                            Integrated <strong>ONNX Runtime</strong> to run <strong>GraphSAGE</strong> graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable.
                                         </li>
                                         <span
                                             class="pr-detail block mt-2 print:mt-0.5 print:text-sm"
@@ -301,13 +343,10 @@
                                         class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"
                                     >
                                         <li>
-                                            Coordinated a 4-person team to build a full-stack job-seeking platform using <strong>Go (Gin, GORM)</strong>, <strong>Nuxt (Vue.js)</strong>, <strong>PostgreSQL</strong>, and <strong>Docker Compose</strong>.
+                                            Built RESTful backend APIs and authentication workflows in <strong>Go (Gin, GORM)</strong> and <strong>PostgreSQL</strong> supporting <strong>JWT</strong>, <strong>Google OAuth 2.0</strong>, and <strong>Redis</strong>-backed session management and rate limiting.
                                         </li>
                                         <li>
-                                            Implemented RESTful backend APIs and authentication workflows supporting <strong>JWT</strong>, <strong>Google OAuth 2.0</strong>, and <strong>Redis</strong>-backed session management and rate limiting.
-                                        </li>
-                                        <li>
-                                            Managed Agile sprint planning, conducted pull request code reviews, and resolved static security findings flagged by <strong><code class="px-1 py-0.5 bg-gray-100 rounded text-[0.9em] font-mono print:bg-transparent print:px-0">gosec</code></strong> in CI pipelines.
+                                            Containerized the <strong>Go</strong>, <strong>Nuxt (Vue.js)</strong>, <strong>PostgreSQL</strong>, and <strong>Redis</strong> stack with <strong>Docker Compose</strong>, conducted pull request code reviews across a 4-person team, and resolved static security findings flagged by <strong><code class="px-1 py-0.5 bg-gray-100 rounded text-[0.9em] font-mono print:bg-transparent print:px-0">gosec</code></strong> in CI pipelines.
                                         </li>
                                         <span
                                             class="pr-detail block mt-2 print:mt-0.5 print:text-sm"

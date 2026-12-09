@@ -1,5 +1,6 @@
 import type { EducationData } from "../types/resume";
 import { renderInlineMarkdown } from "../utils/markdown";
+import { getHighlightText } from "../utils/versions";
 import { renderSectionWrapper } from "./section";
 
 export function renderEducation(
@@ -12,10 +13,14 @@ export function renderEducation(
     .map((ed, edIdx) => {
       const details = ed.details
         .map((d, dIdx) => {
+          const text = getHighlightText(d);
+          const isHidden =
+            interactive && typeof d !== "string" && d.enabled === false;
+          const hiddenClass = isHidden ? ' class="hidden"' : "";
           const dAttrs = interactive
-            ? ` data-edu-detail="${edIdx}-${dIdx}"`
+            ? ` data-edu-detail="${edIdx}-${dIdx}"${hiddenClass}`
             : "";
-          return `                                <li${dAttrs}>${renderInlineMarkdown(d)}</li>`;
+          return `                                <li${dAttrs}>${renderInlineMarkdown(text)}</li>`;
         })
         .join("\n");
 

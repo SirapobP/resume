@@ -7,7 +7,7 @@ highlights = [
   "Architected modular **Terraform Enterprise** workspaces driven by **YAML** manifests to declaratively provision thousands of **Confluent Cloud (Apache Kafka)** topics, schemas, service accounts, and ACLs/RBAC.",
   "Engineered **TypeScript** HCL-to-YAML parsers and Terraform `moved` block generators to migrate legacy production Kafka and Schema Registry resources into Terraform state with a zero-diff plan and zero downtime.",
   "Built **GitOps** automation with **GitHub Actions** and **Octokit (GitHub REST API)** for the internal self-service portal, automating change-matrix plans, PR summaries, policy-based auto-approvals, deployments, and DB sync.",
-  "Built **AI Gateway** monitoring dashboards, alerting, and scheduled **AI Model Catalog** notifications, while gaining exposure to **Azure APIM**, **Key Vault**, **Azure Functions**, and **Azure Workbooks**."
+  "Built **AI Gateway** monitoring dashboards and alerting by querying **Azure APIM** logs in **Azure Workbooks**, and built scheduled **AI Model Catalog** notifications backed by **Azure Functions** and **Key Vault**."
 ]
 
 [[experience]]
@@ -25,6 +25,7 @@ role = "Web Developer Intern"
 company = "Kasetsart University"
 period = "Jun 2025 - Jul 2025"
 location = "Bangkok, Thailand · Remote"
+versions = ["default"]
 highlights = [
   "Redesigned the Department of Computer Engineering website with custom **WordPress** page templates and reusable **PHP** and **Tailwind CSS** components, improving layout and mobile responsiveness."
 ]

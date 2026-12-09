@@ -5,6 +5,8 @@ div.frame {
 }
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-variant-ligatures: none;
+    font-feature-settings: "cv05" 1;
 }
 
 div.grid-2c {

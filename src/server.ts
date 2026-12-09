@@ -15,7 +15,7 @@ const LIVE_RELOAD_SCRIPT = `
 
 export async function startDevServer(port = 3000): Promise<void> {
   const rootDir = process.cwd();
-  await buildResume(rootDir);
+  const versions = await buildResume(rootDir);
 
   const clients = new Set<ReadableStreamDefaultController>();
 
@@ -73,7 +73,7 @@ export async function startDevServer(port = 3000): Promise<void> {
 
       let pathname = url.pathname;
       if (pathname === "/") pathname = "/index.html";
-      if (pathname === "/customize") pathname = "/customize.html";
+      else if (!pathname.includes(".")) pathname = `${pathname}.html`;
 
       const filePath = join(rootDir, pathname);
       const file = Bun.file(filePath);
@@ -92,6 +92,9 @@ export async function startDevServer(port = 3000): Promise<void> {
   });
 
   console.log(`\nLocal server running:`);
-  console.log(`  Public Resume:       http://localhost:${server.port}/`);
+  for (const v of versions) {
+    const route = v.output === "index.html" ? "/" : `/${v.output}`;
+    console.log(`  ${v.label.padEnd(20)} http://localhost:${server.port}${route}`);
+  }
   console.log(`  Tailoring Workbench: http://localhost:${server.port}/customize.html\n`);
 }

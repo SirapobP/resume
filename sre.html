@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=210mm, initial-scale=1.0" />
+        <meta name="color-scheme" content="light" />
+        <title>SIRAPOB PHASUT | Platform / SRE Resume</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body
+        class="text-gray-900 font-sans bg-gray-100 print:bg-white print:text-black antialiased"
+    >
+        <nav
+            aria-label="Resume versions"
+            class="print:hidden mx-auto mt-3 px-3 py-2 bg-white/95 backdrop-blur border border-slate-200/90 shadow-sm rounded-lg flex flex-wrap items-center justify-between gap-2"
+            style="width: 80vw"
+        >
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-1.5">
+                    Version
+                </span>
+                    <a
+                        href="index.html"
+                        class="px-3 py-1.5 rounded-md text-xs transition-colors whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium" title="Balanced general resume covering Backend SWE and Platform Engineering"
+                    >
+                        General
+                    </a>
+                    <a
+                        href="sre.html"
+                        class="px-3 py-1.5 rounded-md text-xs transition-colors whitespace-nowrap bg-slate-900 text-white font-semibold shadow-xs" aria-current="page" title="Tailored for Platform, Cloud, DevOps, and SRE roles (IaC, Kafka, GitOps, Azure)"
+                    >
+                        Platform / SRE
+                    </a>
+            </div>
+            <div class="flex items-center gap-2">
+                <a
+                    href="customize.html"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-colors whitespace-nowrap"
+                >
+                    Tailor in Studio
+                </a>
+                <button
+                    type="button"
+                    onclick="window.print()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xs transition-colors whitespace-nowrap cursor-pointer"
+                >
+                    Print / PDF
+                </button>
+            </div>
+        </nav>
+        <div
+            class="a4-print mx-auto my-4 p-6 bg-white shadow-lg rounded-lg print:shadow-none print:rounded-none print:p-2 print:m-0 print:max-w-full print:w-full print:text-xs"
+            style="width: 80vw"
+        >
+            <header class="resume-block">
+                <div class="header-layout">
+                    <div class="info-section">
+                        <div>
+                            <h1
+                                class="text-4xl font-extrabold tracking-tight text-gray-900 print:text-2xl"
+                            >
+                                SIRAPOB PHASUT
+                            </h1>
+                        </div>
+                        <h2
+                            class="text-lg font-medium text-gray-700 mt-1 print:text-base"
+                        >
+                            Platform &amp; Site Reliability Engineer
+                        </h2>
+                        <p class="text-gray-600 mt-1 print:text-sm">
+                            Bangkok, Thailand
+                        </p>
+                        <div class="contact-section justify-between mt-3 print:mt-1">
+                            <p
+                                class="flex items-center gap-2 text-gray-700 print:text-sm"
+                            >
+                                <img
+                                    src="assets/email.svg"
+                                    alt="Email"
+                                    class="w-5 h-5 inline align-middle print:w-4 print:h-4"
+                                />
+                                <a href="mailto:sirapob.phasut@gmail.com" class="text-blue-600 underline">sirapob.phasut@gmail.com</a>
+                            </p>
+                            <p
+                                class="flex items-center gap-2 text-gray-700 print:text-sm"
+                            >
+                                <img
+                                    src="assets/tel.svg"
+                                    alt="Phone"
+                                    class="w-5 h-5 inline align-middle print:w-4 print:h-4"
+                                />
+                                <span>(+66) 86 305 7329</span>
+                            </p>
+                            <p
+                                class="flex items-center gap-2 text-gray-700 print:text-sm"
+                            >
+                                <img
+                                    src="assets/linkedin.svg"
+                                    alt="LinkedIn"
+                                    class="w-5 h-5 inline align-middle print:w-4 print:h-4"
+                                />
+                                <a href="https://www.linkedin.com/in/sirapob-phasut/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Sirapob Phasut</a>
+                            </p>
+                            <p
+                                class="flex items-center gap-2 text-gray-700 print:text-sm"
+                            >
+                                <img
+                                    src="assets/github.svg"
+                                    alt="GitHub"
+                                    class="w-5 h-5 inline align-middle print:w-4 print:h-4"
+                                />
+                                <a href="https://github.com/SirapobP/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">SirapobP</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <hr
+                    class="my-4 border-[1.5px] border-gray-500 rounded print:my-2"
+                />
+            </header>
+            <main class="resume-block">
+                <!-- Single column for both web and print -->
+                <div class="flex flex-col gap-8 print:gap-2">
+                    <section class="space-y-8 print:space-y-1 resume-block">
+                        <div class="break-inside resume-block">
+                            <h2
+                                class="text-2xl font-semibold text-gray-800 mb-1 print:text-lg"
+                            >
+                                Summary
+                            </h2>
+                            <hr
+                                class="mb-3 border-[1.5px] border-gray-400 rounded print:mb-1"
+                            />
+                            <p class="print:text-sm">
+                                Final-year Software and Knowledge Engineering student at Kasetsart University (<strong>Graduating May 2027</strong>) and former API Platform Intern at ExxonMobil. Focused on cloud infrastructure, <strong>Terraform Enterprise (IaC)</strong>, <strong>Confluent Kafka</strong> event streaming, <strong>GitOps</strong> automation (<strong>GitHub Actions</strong>), and <strong>Azure</strong> observability for reliable developer platforms.
+                            </p>
+                        </div>
+                        <div class="break-inside resume-block">
+                            <h2
+                                class="text-2xl font-semibold text-gray-800 mb-1 print:text-lg"
+                            >
+                                Skills &amp; Tools
+                            </h2>
+                            <hr
+                                class="mb-3 border-[1.5px] border-gray-400 rounded print:mb-1"
+                            />
+                            <ul
+                                class="list-disc pl-5 space-y-1 print:space-y-0 print:text-sm"
+                            >
+                                <li>
+                                    <strong>Programming Languages: </strong>
+                                    <span>TypeScript/JavaScript, Go, Python, C#, SQL, HCL</span>
+                                </li>
+                                <li>
+                                    <strong>Frameworks &amp; APIs: </strong>
+                                    <span>Gin (Go), .NET, Octokit (GitHub REST API), RESTful APIs</span>
+                                </li>
+                                <li>
+                                    <strong>Cloud &amp; DevOps: </strong>
+                                    <span>Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, Azure (APIM, Workbooks, Functions, Key Vault), AWS, Git</span>
+                                </li>
+                                <li>
+                                    <strong>Databases: </strong>
+                                    <span>PostgreSQL, Redis</span>
+                                </li>
+                                <li>
+                                    <strong>Languages: </strong>
+                                    <span>Thai (Native), English (IELTS 7.5 Overall)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="break-inside resume-block">
+                            <h2
+                                class="text-2xl font-semibold text-gray-800 mb-1 print:text-lg"
+                            >
+                                Experience
+                            </h2>
+                            <hr
+                                class="mb-3 border-[1.5px] border-gray-400 rounded print:mb-1"
+                            />
+                            <ul
+                                class="list-outside list-disc pl-5 space-y-4 print:space-y-2 print:text-sm"
+                            >
+                                <li class="resume-block">
+                                    <div
+                                        class="flex flex-row justify-between mb-1 print:mb-0"
+                                    >
+                                        <div>
+                                            <h3
+                                                class="text-lg font-bold text-gray-800 print:text-base inline"
+                                            >
+                                                Application Developer Intern (API Platform)
+                                            </h3>
+                                            <span class="text-gray-600 text-sm font-medium"> - <span>ExxonMobil</span></span>
+                                        </div>
+                                        <p
+                                            class="text-sm text-gray-700 print:text-sm font-medium"
+                                        >
+                                            Jun 2026 - Nov 2026
+                                        </p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mb-1 print:mb-0.5">Bangkok, Thailand · On-site</p>
+                                    <ul
+                                        class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"
+                                    >
+                                        <li>
+                                            Architected modular <strong>Terraform Enterprise</strong> workspaces driven by <strong>YAML</strong> manifests to declaratively provision thousands of <strong>Confluent Cloud (Apache Kafka)</strong> topics, schemas, service accounts, and ACLs/RBAC.
+                                        </li>
+                                        <li>
+                                            Engineered <strong>TypeScript</strong> HCL-to-YAML parsers and Terraform <code class="px-1 py-0.5 bg-gray-100 rounded text-[0.9em] font-mono print:bg-transparent print:px-0">moved</code> block generators to migrate legacy production Kafka and Schema Registry resources into Terraform state with a zero-diff plan and zero downtime.
+                                        </li>
+                                        <li>
+                                            Built <strong>GitOps</strong> automation with <strong>GitHub Actions</strong> and <strong>Octokit (GitHub REST API)</strong> for the internal self-service portal, automating change-matrix plans, PR summaries, policy-based auto-approvals, deployments, and DB sync.
+                                        </li>
+                                        <li>
+                                            Built <strong>AI Gateway</strong> monitoring dashboards and alerting by querying <strong>Azure APIM</strong> logs in <strong>Azure Workbooks</strong>, and built scheduled <strong>AI Model Catalog</strong> notifications backed by <strong>Azure Functions</strong> and <strong>Key Vault</strong>.
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="resume-block">
+                                    <div
+                                        class="flex flex-row justify-between mb-1 print:mb-0"
+                                    >
+                                        <div>
+                                            <h3
+                                                class="text-lg font-bold text-gray-800 print:text-base inline"
+                                            >
+                                                Teaching Assistant
+                                            </h3>
+                                            <span class="text-gray-600 text-sm font-medium"> - <span>Kasetsart University</span></span>
+                                        </div>
+                                        <p
+                                            class="text-sm text-gray-700 print:text-sm font-medium"
+                                        >
+                                            Aug 2025 - Apr 2026
+                                        </p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mb-1 print:mb-0.5">Individual Software Development Process &amp; Principles of Software Design</p>
+                                    <ul
+                                        class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"
+                                    >
+                                        <li>
+                                            Guided 60+ undergraduate students as part of the course teaching team, conducting weekly project reviews on SDLC practices, requirement tracking, and Agile iteration planning.
+                                        </li>
+                                        <li>
+                                            Reviewed student codebases and architecture diagrams to provide constructive feedback on object-oriented design patterns, code maintainability, and testing.
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="break-inside resume-block">
+                            <h2
+                                class="text-2xl font-semibold text-gray-800 mb-1 print:text-lg"
+                            >
+                                Projects
+                            </h2>
+                            <hr
+                                class="mb-3 border-[1.5px] border-gray-400 rounded print:mb-1"
+                            />
+                            <ul class="space-y-6 print:space-y-1.5">
+                                <li class="resume-block">
+                                    <div
+                                        class="flex flex-row justify-between mb-2 print:mb-0.5"
+                                    >
+                                        <h3
+                                            class="text-lg font-bold text-gray-800 print:text-base"
+                                        >
+                                            ArchDiver: AI-Assisted Architectural Smell Analyzer
+                                        </h3>
+                                        <p
+                                            class="text-sm text-gray-700 print:text-sm"
+                                        >
+                                            Jan 2026 - Present
+                                        </p>
+                                    </div>
+                                    <ul
+                                        class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"
+                                    >
+                                        <li>
+                                            Co-developed (2-person final-year project) a cross-language CLI static analysis tool in <strong>C# (.NET)</strong> and <strong>Python</strong> that parses C#, Java, and Python ASTs via <strong>Tree-sitter</strong> into a unified dependency graph.
+                                        </li>
+                                        <li>
+                                            Integrated <strong>ONNX Runtime</strong> to run <strong>GraphSAGE</strong> graph neural network inference for detecting architectural smells (e.g., feature concentration), packaged as a self-contained single-file executable.
+                                        </li>
+                                        <span
+                                            class="pr-detail block mt-2 print:mt-0.5 print:text-sm"
+                                            ><strong>Repository:</strong>
+                                            <a href="https://github.com/Yet-Another-Software-Team/ArchDiver" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">https://github.com/Yet-Another-Software-Team/ArchDiver</a>
+                                        </span>
+                                    </ul>
+                                </li>
+                                <li class="resume-block">
+                                    <div
+                                        class="flex flex-row justify-between mb-2 print:mb-0.5"
+                                    >
+                                        <h3
+                                            class="text-lg font-bold text-gray-800 print:text-base"
+                                        >
+                                            KU-Work: Campus Job Board Platform
+                                        </h3>
+                                        <p
+                                            class="text-sm text-gray-700 print:text-sm"
+                                        >
+                                            Aug 2025 - Nov 2025
+                                        </p>
+                                    </div>
+                                    <ul
+                                        class="list-outside list-disc pl-5 mt-1 print:mt-0.5 space-y-1 print:space-y-0.5 print:text-sm"
+                                    >
+                                        <li>
+                                            Built RESTful backend APIs and authentication workflows in <strong>Go (Gin, GORM)</strong> and <strong>PostgreSQL</strong> supporting <strong>JWT</strong>, <strong>Google OAuth 2.0</strong>, and <strong>Redis</strong>-backed session management and rate limiting.
+                                        </li>
+                                        <li>
+                                            Containerized the <strong>Go</strong>, <strong>Nuxt (Vue.js)</strong>, <strong>PostgreSQL</strong>, and <strong>Redis</strong> stack with <strong>Docker Compose</strong>, conducted pull request code reviews across a 4-person team, and resolved static security findings flagged by <strong><code class="px-1 py-0.5 bg-gray-100 rounded text-[0.9em] font-mono print:bg-transparent print:px-0">gosec</code></strong> in CI pipelines.
+                                        </li>
+                                        <span
+                                            class="pr-detail block mt-2 print:mt-0.5 print:text-sm"
+                                            ><strong>Repository:</strong>
+                                            <a href="https://github.com/Yet-Another-Software-Team/ku-work" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">https://github.com/Yet-Another-Software-Team/ku-work</a>
+                                        </span>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                    <aside class="space-y-8 print:space-y-1 resume-block">
+                        <div class="break-inside resume-block">
+                            <h2
+                                class="text-2xl font-semibold mb-1 print:text-lg"
+                            >
+                                Education
+                            </h2>
+                            <hr
+                                class="mb-3 border-[1.5px] border-gray-800 rounded print:mb-1"
+                            />
+                            <div class="flex flex-row justify-between">
+                                <p
+                                    class="text-gray-800 font-bold text-lg print:text-base"
+                                >
+                                    <span>B.Eng. in Software and Knowledge Engineering</span>,
+                                    <span>Kasetsart University</span>
+                                </p>
+                                <h4
+                                    class="text-sm text-gray-700 print:text-sm"
+                                >
+                                    2023 - May 2027 (Expected)
+                                </h4>
+                            </div>
+                            <ul
+                                class="list-disc pl-5 space-y-1 print:space-y-0 print:text-sm"
+                            >
+                                <li>Cumulative GPA: <strong>3.83 / 4.00</strong></li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>

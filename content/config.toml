@@ -1,5 +1,21 @@
 # Resume configuration
-# Controls the default ordering and visibility of sections on the main page (index.html)
+# Controls section defaults and static resume versions built by `bun run build`.
+# Any item across content/*.toml can declare `versions = ["default", "sre"]`
+# to control which compiled pages include it (omit `versions` to include in all versions).
+
+[[versions]]
+id = "default"
+label = "General"
+output = "index.html"
+title = "Software Engineer"
+description = "Balanced general resume covering Backend SWE and Platform Engineering"
+
+[[versions]]
+id = "sre"
+label = "Platform / SRE"
+output = "sre.html"
+title = "Platform & Site Reliability Engineer"
+description = "Tailored for Platform, Cloud, DevOps, and SRE roles (IaC, Kafka, GitOps, Azure)"
 
 [[sections]]
 id = "summary"

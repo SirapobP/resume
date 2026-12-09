@@ -1,20 +1,54 @@
+# Programming Languages
 [[skills]]
 category = "Programming Languages"
 items = "Go, Python, TypeScript/JavaScript, C#, Java, SQL, PHP"
+versions = ["default"]
 
+[[skills]]
+category = "Programming Languages"
+items = "TypeScript/JavaScript, Go, Python, C#, SQL, HCL"
+versions = ["sre"]
+
+# Frameworks & Libraries
 [[skills]]
 category = "Frameworks & Libraries"
-items = "Gin (Go), Django, .NET, Vue.js, Nuxt, React, Tailwind CSS"
+items = "Gin (Go), .NET, Django, Vue.js, Nuxt, React, Tailwind CSS"
+versions = ["default"]
 
 [[skills]]
-category = "Cloud, DevOps & Databases"
-items = "Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, PostgreSQL, MySQL, Redis, MongoDB, Git, Azure, AWS"
+category = "Frameworks & APIs"
+items = "Gin (Go), .NET, Octokit (GitHub REST API), RESTful APIs"
+versions = ["sre"]
 
+# Cloud & DevOps (split from Databases for fast recruiter scanning)
+[[skills]]
+category = "Cloud & DevOps"
+items = "Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, Azure (APIM, Workbooks, Functions, Key Vault), AWS, Git"
+versions = ["sre"]
+
+[[skills]]
+category = "Cloud & DevOps"
+items = "Terraform (IaC), Confluent Cloud (Apache Kafka), GitHub Actions (CI/CD), Docker, Docker Compose, Azure, AWS, Git"
+versions = ["default"]
+
+# Databases
+[[skills]]
+category = "Databases"
+items = "PostgreSQL, Redis, MySQL, MongoDB"
+versions = ["default"]
+
+[[skills]]
+category = "Databases"
+items = "PostgreSQL, Redis"
+versions = ["sre"]
+
+# Testing & Analysis Tools (toggleable in studio)
 [[skills]]
 category = "Testing & Tools"
 items = "pytest, Jest, Cypress, gosec, mypy, Tree-sitter, ONNX Runtime"
 enabled = false
 
+# Spoken Languages
 [[skills]]
 category = "Languages"
 items = "Thai (Native), English (IELTS 7.5 Overall)"

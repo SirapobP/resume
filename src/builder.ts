@@ -6,9 +6,11 @@ import { renderHeader } from "./components/header";
 import { renderProjects } from "./components/projects";
 import { renderSkills } from "./components/skills";
 import { renderSummary } from "./components/summary";
-import type { ResumeData, SectionConfig } from "./types/resume";
+import { renderVersionNav } from "./components/version-nav";
+import type { ResumeData, SectionConfig, VersionConfig } from "./types/resume";
 import { escapeHtml } from "./utils/html";
 import { loadResumeData } from "./utils/loader";
+import { getVersions, resolveResumeForVersion } from "./utils/versions";
 
 function renderSectionById(
   section: SectionConfig,
@@ -31,12 +33,15 @@ function renderSectionById(
   }
 }
 
-export async function buildResume(rootDir = process.cwd()): Promise<void> {
+export async function buildResume(
+  rootDir = process.cwd()
+): Promise<VersionConfig[]> {
   const contentDir = join(rootDir, "content");
   const templatesDir = join(rootDir, "templates");
 
   console.log("Loading TOML content files...");
   const data = await loadResumeData(contentDir);
+  const versions = getVersions(data.config);
 
   const [indexTemplate, customizeTemplate, customizerScript] = await Promise.all([
     Bun.file(join(templatesDir, "index.html")).text(),
@@ -44,25 +49,40 @@ export async function buildResume(rootDir = process.cwd()): Promise<void> {
     renderCustomizerClientScript(data),
   ]);
 
-  const pageTitle = `${escapeHtml(data.profile.name)} | Resume`;
+  const basePageTitle = `${escapeHtml(data.profile.name)} | Resume`;
 
-  // 1. Build Static Public Landing Page (index.html)
-  const staticMainSections = data.config.sections
-    .filter((s) => s.enabled !== false && s.placement !== "aside")
-    .map((s) => renderSectionById(s, data, false))
-    .join("\n");
+  // 1. Build Static Public Pages for every configured version (index.html, platform.html, backend.html, ...)
+  const versionWrites = versions.map((version) => {
+    const resolved = resolveResumeForVersion(data, version);
 
-  const staticAsideSections = data.config.sections
-    .filter((s) => s.enabled !== false && s.placement === "aside")
-    .map((s) => renderSectionById(s, data, false))
-    .join("\n");
+    const staticMainSections = resolved.config.sections
+      .filter((s) => s.enabled !== false && s.placement !== "aside")
+      .map((s) => renderSectionById(s, resolved, false))
+      .join("\n");
 
-  // Always use a function replacement () => value so JS $1 / $& patterns are never corrupted
-  const indexHtml = indexTemplate
-    .replace("<!-- TITLE -->", () => pageTitle)
-    .replace("<!-- HEADER -->", () => renderHeader(data.profile, false))
-    .replace("<!-- MAIN_SECTIONS -->", () => staticMainSections)
-    .replace("<!-- ASIDE_SECTIONS -->", () => staticAsideSections);
+    const staticAsideSections = resolved.config.sections
+      .filter((s) => s.enabled !== false && s.placement === "aside")
+      .map((s) => renderSectionById(s, resolved, false))
+      .join("\n");
+
+    const pageTitle =
+      version.id === "default"
+        ? basePageTitle
+        : `${escapeHtml(resolved.profile.name)} | ${escapeHtml(version.label)} Resume`;
+
+    const versionNav =
+      versions.length > 1 ? renderVersionNav(versions, version.id) : "";
+
+    // Always use a function replacement () => value so JS $1 / $& patterns are never corrupted
+    const html = indexTemplate
+      .replace("<!-- VERSION_NAV -->", () => versionNav)
+      .replace("<!-- TITLE -->", () => pageTitle)
+      .replace("<!-- HEADER -->", () => renderHeader(resolved.profile, false))
+      .replace("<!-- MAIN_SECTIONS -->", () => staticMainSections)
+      .replace("<!-- ASIDE_SECTIONS -->", () => staticAsideSections);
+
+    return Bun.write(join(rootDir, version.output), html);
+  });
 
   // 2. Build Interactive JD Tailoring Workbench (customize.html)
   const interactiveMainSections = data.config.sections
@@ -76,16 +96,18 @@ export async function buildResume(rootDir = process.cwd()): Promise<void> {
     .join("\n");
 
   const customizeHtml = customizeTemplate
-    .replace("<!-- TITLE -->", () => pageTitle)
+    .replace("<!-- TITLE -->", () => basePageTitle)
     .replace("<!-- HEADER -->", () => renderHeader(data.profile, true))
     .replace("<!-- MAIN_SECTIONS -->", () => interactiveMainSections)
     .replace("<!-- ASIDE_SECTIONS -->", () => interactiveAsideSections)
     .replace("<!-- CUSTOMIZER_SCRIPT -->", () => customizerScript);
 
   await Promise.all([
-    Bun.write(join(rootDir, "index.html"), indexHtml),
+    ...versionWrites,
     Bun.write(join(rootDir, "customize.html"), customizeHtml),
   ]);
 
-  console.log("Successfully compiled index.html and customize.html");
+  const builtFiles = [...versions.map((v) => v.output), "customize.html"];
+  console.log(`Successfully compiled ${builtFiles.join(", ")}`);
+  return versions;
 }

@@ -1,6 +1,6 @@
 (() => {
   const initialData = JSON.parse(document.getElementById("resume-initial-data").textContent);
-  const STORAGE_KEY = "resume_customizer_state_v1";
+  const STORAGE_KEY = "resume_customizer_state_v2";
   const PRESETS_KEY = "resume_customizer_presets_v1";
 
   let activeTab = "all";
@@ -20,6 +20,18 @@
       '<div class="w-8 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-indigo-600"></div>',
       '</label>'
     ].join("");
+  }
+
+  function renderVersionBadges(versions) {
+    if (!Array.isArray(versions) || versions.length === 0) return "";
+    return versions
+      .map(
+        (v) =>
+          '<span class="inline-block px-1.5 py-0.5 text-[10px] font-medium rounded bg-indigo-50 text-indigo-700 border border-indigo-200/70">' +
+          escapeHtml(v) +
+          "</span>"
+      )
+      .join(" ");
   }
 
   // Client-side Markdown renderer matching src/utils/markdown.ts
@@ -96,32 +108,111 @@
     return blocks.join("\n");
   }
 
-  function createDefaultState() {
+  // Version resolution helpers matching src/utils/versions.ts
+  function getConfiguredVersions() {
+    if (Array.isArray(initialData.config.versions) && initialData.config.versions.length > 0) {
+      return initialData.config.versions;
+    }
+    return [{ id: "default", label: "General", output: "index.html" }];
+  }
+
+  function matchesVersion(item, versionId) {
+    if (!item) return false;
+    if (item.enabled === false) return false;
+    if (Array.isArray(item.versions) && item.versions.length > 0) {
+      return item.versions.includes(versionId);
+    }
+    return true;
+  }
+
+  function getHighlightText(item) {
+    return typeof item === "string" ? item : item.text;
+  }
+
+  function getHighlightVersions(item) {
+    return typeof item === "string" ? undefined : item.versions;
+  }
+
+  function matchesHighlightVersion(item, versionId) {
+    if (typeof item === "string") return true;
+    return matchesVersion(item, versionId);
+  }
+
+  function resolveSummaryContent(summary, versionId) {
+    if (Array.isArray(summary.variants)) {
+      const matched = summary.variants.find(
+        (v) => v.enabled !== false && Array.isArray(v.versions) && v.versions.includes(versionId)
+      );
+      if (matched) return matched.content;
+    }
+    return summary.content;
+  }
+
+  function resolveSectionsForVersion(config, version) {
+    const baseById = new Map();
+    config.sections.forEach((s) => baseById.set(s.id, s));
+
+    if (Array.isArray(version.sections) && version.sections.length > 0) {
+      const resolved = [];
+      const seen = new Set();
+      version.sections.forEach((override) => {
+        const base = baseById.get(override.id);
+        if (!base) return;
+        seen.add(override.id);
+        resolved.push({
+          id: base.id,
+          title: override.title !== undefined ? override.title : base.title,
+          enabled: override.enabled !== undefined ? override.enabled : matchesVersion(base, version.id),
+          placement: override.placement || base.placement || "main"
+        });
+      });
+      config.sections.forEach((s) => {
+        if (!seen.has(s.id)) {
+          resolved.push({
+            id: s.id,
+            title: s.title,
+            enabled: matchesVersion(s, version.id),
+            placement: s.placement || "main"
+          });
+        }
+      });
+      return resolved;
+    }
+
+    return config.sections.map((s) => ({
+      id: s.id,
+      title: s.title,
+      enabled: matchesVersion(s, version.id),
+      placement: s.placement || "main"
+    }));
+  }
+
+  function createStateForVersion(versionId) {
     const raw = JSON.parse(JSON.stringify(initialData));
+    const versions = getConfiguredVersions();
+    const version = versions.find((v) => v.id === versionId) || versions[0];
+    const vid = version.id;
+
     return {
       profile: {
         name: raw.profile.name,
-        title: raw.profile.title,
+        title: version.title || raw.profile.title,
         location: raw.profile.location,
-        contacts: raw.profile.contacts.map(c => ({
+        contacts: raw.profile.contacts.map((c) => ({
           ...c,
-          enabled: c.enabled !== false
+          enabled: matchesVersion(c, vid)
         }))
       },
-      sections: raw.config.sections.map(s => ({
-        id: s.id,
-        title: s.title,
-        enabled: s.enabled !== false,
-        placement: s.placement || "main"
-      })),
+      sections: resolveSectionsForVersion(raw.config, version),
       summary: {
-        content: raw.summary.content.trim()
+        content: resolveSummaryContent(raw.summary, vid).trim()
       },
       skills: raw.skills.skills.map((s, idx) => ({
         originalIndex: idx,
         category: s.category,
         items: s.items,
-        enabled: s.enabled !== false
+        versions: s.versions,
+        enabled: matchesVersion(s, vid)
       })),
       experience: raw.experience.experience.map((e, idx) => ({
         originalIndex: idx,
@@ -129,11 +220,13 @@
         company: e.company,
         period: e.period,
         location: e.location || "",
-        enabled: e.enabled !== false,
+        versions: e.versions,
+        enabled: matchesVersion(e, vid),
         highlights: e.highlights.map((h, hIdx) => ({
           originalIndex: hIdx,
-          text: h,
-          enabled: true
+          text: getHighlightText(h),
+          versions: getHighlightVersions(h),
+          enabled: matchesHighlightVersion(h, vid)
         }))
       })),
       projects: raw.projects.projects.map((p, idx) => ({
@@ -141,11 +234,13 @@
         name: p.name,
         period: p.period,
         repository: p.repository || "",
-        enabled: p.enabled !== false,
+        versions: p.versions,
+        enabled: matchesVersion(p, vid),
         highlights: p.highlights.map((h, hIdx) => ({
           originalIndex: hIdx,
-          text: h,
-          enabled: true
+          text: getHighlightText(h),
+          versions: getHighlightVersions(h),
+          enabled: matchesHighlightVersion(h, vid)
         }))
       })),
       education: raw.education.education.map((ed, idx) => ({
@@ -153,27 +248,51 @@
         degree: ed.degree,
         institution: ed.institution,
         period: ed.period,
-        enabled: ed.enabled !== false,
+        versions: ed.versions,
+        enabled: matchesVersion(ed, vid),
         details: ed.details.map((d, dIdx) => ({
           originalIndex: dIdx,
-          text: d,
-          enabled: true
+          text: getHighlightText(d),
+          versions: getHighlightVersions(d),
+          enabled: matchesHighlightVersion(d, vid)
         }))
       }))
     };
   }
 
+  function createDefaultState() {
+    const versions = getConfiguredVersions();
+    return createStateForVersion(versions[0].id);
+  }
+
   let state = createDefaultState();
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.sections && parsed.profile) {
-        state = parsed;
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedVersion = urlParams.get("version");
+
+  if (requestedVersion) {
+    state = createStateForVersion(requestedVersion);
+  } else {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (
+          parsed &&
+          parsed.sections &&
+          parsed.profile &&
+          Array.isArray(parsed.skills) &&
+          parsed.skills.length === initialData.skills.skills.length &&
+          Array.isArray(parsed.experience) &&
+          parsed.experience.length === initialData.experience.experience.length &&
+          Array.isArray(parsed.projects) &&
+          parsed.projects.length === initialData.projects.projects.length
+        ) {
+          state = parsed;
+        }
       }
+    } catch (e) {
+      console.warn("Could not load saved customizer state:", e);
     }
-  } catch (e) {
-    console.warn("Could not load saved customizer state:", e);
   }
 
   function saveState() {
@@ -590,9 +709,10 @@
         box.className = "group p-2.5 bg-slate-50 rounded-lg border border-slate-200/80 space-y-2";
         box.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-2">' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
               '<span data-drag-handle title="Drag to reorder">' + DRAG_HANDLE_SVG + '</span>' +
               '<span class="text-xs font-semibold text-slate-800">' + escapeHtml(sk.category) + '</span>' +
+              renderVersionBadges(sk.versions) +
             '</div>' +
             renderToggleHtml(sk.enabled) +
           '</div>' +
@@ -633,12 +753,13 @@
         box.className = "group p-3 bg-slate-50 rounded-xl border border-slate-200/90 space-y-2.5";
         box.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-2 min-w-0">' +
+            '<div class="flex items-center gap-2 min-w-0 flex-wrap">' +
               '<span data-drag-handle title="Drag role to reorder">' + DRAG_HANDLE_SVG + '</span>' +
               '<div class="truncate">' +
                 '<span class="text-xs font-bold text-slate-800">' + escapeHtml(exp.role) + '</span>' +
-                '<span class="text-[11px] text-slate-500"> · ' + escapeHtml(exp.company) + '</span>' +
+                '<span class="text-[11px] text-slate-500"> - ' + escapeHtml(exp.company) + '</span>' +
               '</div>' +
+              renderVersionBadges(exp.versions) +
             '</div>' +
             renderToggleHtml(exp.enabled) +
           '</div>' +
@@ -652,9 +773,13 @@
         exp.highlights.forEach((h) => {
           const bRow = document.createElement("div");
           bRow.className = "group/bullet flex items-start gap-2 bg-white p-2 rounded-lg border border-slate-200/80";
+          const badges = renderVersionBadges(h.versions);
           bRow.innerHTML =
             '<span data-drag-handle class="mt-1" title="Drag bullet to reorder">' + DRAG_HANDLE_SVG + '</span>' +
-            '<textarea rows="2" class="flex-1 text-[11px] text-slate-900 border border-transparent focus:border-slate-200 rounded p-1 bg-transparent focus:bg-slate-50 font-mono leading-relaxed focus:outline-none"></textarea>' +
+            '<div class="flex-1 space-y-1">' +
+              (badges ? '<div class="flex gap-1 flex-wrap">' + badges + '</div>' : "") +
+              '<textarea rows="2" class="w-full text-[11px] text-slate-900 border border-transparent focus:border-slate-200 rounded p-1 bg-transparent focus:bg-slate-50 font-mono leading-relaxed focus:outline-none"></textarea>' +
+            '</div>' +
             '<div class="mt-1">' + renderToggleHtml(h.enabled) + '</div>';
           bRow.querySelector('input[type="checkbox"]').addEventListener("change", (e) => {
             h.enabled = e.target.checked;
@@ -700,9 +825,10 @@
         box.className = "group p-3 bg-slate-50 rounded-xl border border-slate-200/90 space-y-2.5";
         box.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-2 min-w-0">' +
+            '<div class="flex items-center gap-2 min-w-0 flex-wrap">' +
               '<span data-drag-handle title="Drag project to reorder">' + DRAG_HANDLE_SVG + '</span>' +
               '<span class="text-xs font-bold text-slate-800 truncate">' + escapeHtml(proj.name) + '</span>' +
+              renderVersionBadges(proj.versions) +
             '</div>' +
             renderToggleHtml(proj.enabled) +
           '</div>' +
@@ -716,9 +842,13 @@
         proj.highlights.forEach((h) => {
           const bRow = document.createElement("div");
           bRow.className = "group/bullet flex items-start gap-2 bg-white p-2 rounded-lg border border-slate-200/80";
+          const badges = renderVersionBadges(h.versions);
           bRow.innerHTML =
             '<span data-drag-handle class="mt-1" title="Drag bullet to reorder">' + DRAG_HANDLE_SVG + '</span>' +
-            '<textarea rows="2" class="flex-1 text-[11px] text-slate-900 border border-transparent focus:border-slate-200 rounded p-1 bg-transparent focus:bg-slate-50 font-mono leading-relaxed focus:outline-none"></textarea>' +
+            '<div class="flex-1 space-y-1">' +
+              (badges ? '<div class="flex gap-1 flex-wrap">' + badges + '</div>' : "") +
+              '<textarea rows="2" class="w-full text-[11px] text-slate-900 border border-transparent focus:border-slate-200 rounded p-1 bg-transparent focus:bg-slate-50 font-mono leading-relaxed focus:outline-none"></textarea>' +
+            '</div>' +
             '<div class="mt-1">' + renderToggleHtml(h.enabled) + '</div>';
           bRow.querySelector('input[type="checkbox"]').addEventListener("change", (e) => {
             h.enabled = e.target.checked;
@@ -761,7 +891,7 @@
         box.className = "p-3 bg-slate-50 rounded-xl border border-slate-200/90 space-y-2.5";
         box.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
-            '<span class="text-xs font-bold text-slate-800">' + escapeHtml(ed.degree) + ' — ' + escapeHtml(ed.institution) + '</span>' +
+            '<span class="text-xs font-bold text-slate-800">' + escapeHtml(ed.degree) + ' - ' + escapeHtml(ed.institution) + '</span>' +
             renderToggleHtml(ed.enabled) +
           '</div>' +
           '<div class="space-y-1.5 pl-3 border-l-2 border-indigo-200/70" data-details></div>';
@@ -794,7 +924,7 @@
     }
   }
 
-  // Presets Management
+  // Presets & Built-in TOML Versions Management
   function getPresets() {
     try {
       return JSON.parse(localStorage.getItem(PRESETS_KEY) || "{}");
@@ -814,10 +944,42 @@
   function renderPresetOptions() {
     const select = document.getElementById("preset-select");
     if (!select) return;
+    const versions = getConfiguredVersions();
     const presets = getPresets();
     const names = Object.keys(presets);
-    select.innerHTML = '<option value="">Load JD Preset...</option>' +
-      names.map(n => '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>').join("");
+
+    const versionOpts = versions
+      .map(
+        (v) =>
+          '<option value="version:' +
+          escapeHtml(v.id) +
+          '">' +
+          escapeHtml(v.label) +
+          " (" +
+          escapeHtml(v.output) +
+          ")</option>"
+      )
+      .join("");
+
+    const customOpts = names
+      .map(
+        (n) =>
+          '<option value="preset:' +
+          escapeHtml(n) +
+          '">' +
+          escapeHtml(n) +
+          "</option>"
+      )
+      .join("");
+
+    select.innerHTML =
+      '<option value="">Load Version / Preset...</option>' +
+      '<optgroup label="Built-in TOML Versions">' +
+      versionOpts +
+      "</optgroup>" +
+      (names.length > 0
+        ? '<optgroup label="Saved Custom Presets">' + customOpts + "</optgroup>"
+        : "");
   }
 
   // Top action buttons
@@ -842,13 +1004,21 @@
   });
 
   document.getElementById("preset-select")?.addEventListener("change", (e) => {
-    const name = e.target.value;
-    if (!name) return;
-    const presets = getPresets();
-    if (presets[name]) {
-      state = JSON.parse(JSON.stringify(presets[name]));
+    const val = e.target.value;
+    if (!val) return;
+    if (val.startsWith("version:")) {
+      const versionId = val.slice("version:".length);
+      state = createStateForVersion(versionId);
       renderControls();
       applyStateToPreview();
+    } else if (val.startsWith("preset:")) {
+      const name = val.slice("preset:".length);
+      const presets = getPresets();
+      if (presets[name]) {
+        state = JSON.parse(JSON.stringify(presets[name]));
+        renderControls();
+        applyStateToPreview();
+      }
     }
   });
 

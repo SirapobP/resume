@@ -1,5 +1,6 @@
 import type { ExperienceData } from "../types/resume";
 import { renderInlineMarkdown } from "../utils/markdown";
+import { getHighlightText } from "../utils/versions";
 import { renderSectionWrapper } from "./section";
 
 export function renderExperience(
@@ -12,11 +13,15 @@ export function renderExperience(
     .map((e, expIdx) => {
       const highlights = e.highlights
         .map((h, hIdx) => {
+          const text = getHighlightText(h);
+          const isHidden =
+            interactive && typeof h !== "string" && h.enabled === false;
+          const hiddenClass = isHidden ? ' class="hidden"' : "";
           const hAttrs = interactive
-            ? ` data-exp-highlight="${expIdx}-${hIdx}"`
+            ? ` data-exp-highlight="${expIdx}-${hIdx}"${hiddenClass}`
             : "";
           return `                                        <li${hAttrs}>
-                                            ${renderInlineMarkdown(h)}
+                                            ${renderInlineMarkdown(text)}
                                         </li>`;
         })
         .join("\n");
@@ -45,7 +50,7 @@ export function renderExperience(
                                             >
                                                 ${renderInlineMarkdown(e.role)}
                                             </h3>
-                                            <span class="text-gray-600 text-sm font-medium"> — <span${companyAttrs}>${renderInlineMarkdown(
+                                            <span class="text-gray-600 text-sm font-medium"> - <span${companyAttrs}>${renderInlineMarkdown(
                                               e.company
                                             )}</span></span>
                                         </div>

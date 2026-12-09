@@ -1,4 +1,11 @@
-# Default Summary: Tuned for Fresh Grad Backend / Cloud / DevOps / Software Engineer roles
+# Default Summary: General Software Engineer (Backend + Cloud/Platform)
 content = """
-Final-year Software and Knowledge Engineering student at Kasetsart University and former Application Developer Intern at ExxonMobil. Experienced in cloud infrastructure and event streaming (**Terraform**, **Confluent Kafka**, **GitHub Actions**) and backend/full-stack apps (**Go/Gin**, **Python/Django**, **Vue/Nuxt**, **PostgreSQL**, **Redis**). Grounded in software design, automated testing, and Agile delivery, focused on shipping scalable, maintainable software with fit-for-purpose tools.
+Final-year Software and Knowledge Engineering student at Kasetsart University (**Graduating May 2027**) and former Application Developer Intern at ExxonMobil. Experienced in cloud infrastructure and event streaming (**Terraform**, **Confluent Kafka**, **GitHub Actions**, **Azure**) alongside backend and full-stack development (**Go/Gin**, **C#/.NET**, **Python**, **PostgreSQL**, **Redis**).
+"""
+
+[[variants]]
+label = "Platform / SRE"
+versions = ["sre"]
+content = """
+Final-year Software and Knowledge Engineering student at Kasetsart University (**Graduating May 2027**) and former API Platform Intern at ExxonMobil. Focused on cloud infrastructure, **Terraform Enterprise (IaC)**, **Confluent Kafka** event streaming, **GitOps** automation (**GitHub Actions**), and **Azure** observability for reliable developer platforms.
 """
