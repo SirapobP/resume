@@ -128,15 +128,17 @@ class DocxBuilder {
 
   private renderRun(text: string, style: RunStyle = {}): string {
     if (!text) return "";
+    // Strict ISO/IEC 29500 CT_RPr element order:
+    // rFonts -> b -> i -> color -> sz -> szCs -> u
     const rPr: string[] = [];
     const font = style.code ? "Consolas" : style.font ?? "Calibri";
     rPr.push(`<w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>`);
-    if (style.bold) rPr.push("<w:b/>");
-    if (style.italic) rPr.push("<w:i/>");
-    if (style.underline) rPr.push('<w:u w:val="single"/>');
+    if (style.bold) rPr.push("<w:b/><w:bCs/>");
+    if (style.italic) rPr.push("<w:i/><w:iCs/>");
     if (style.color) rPr.push(`<w:color w:val="${style.color}"/>`);
     const sz = style.sizeHalfPt ?? (style.code ? 17 : 18);
     rPr.push(`<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`);
+    if (style.underline) rPr.push('<w:u w:val="single"/>');
     return `<w:r><w:rPr>${rPr.join("")}</w:rPr><w:t xml:space="preserve">${xmlEscape(
       text
     )}</w:t></w:r>`;
@@ -255,7 +257,7 @@ class DocxBuilder {
       { spaceBefore: 0, spaceAfter: 20, line: 220, keepNext: true }
     );
 
-    // Title & Location on one compact line or two crisp lines
+    // Title & Location on one compact line
     this.addParagraph(
       this.renderInlineMarkdown(data.profile.title, {
         bold: true,
@@ -561,6 +563,8 @@ class DocxBuilder {
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
 ${linkRels}
 </Relationships>`;
 
@@ -580,6 +584,26 @@ ${linkRels}
     <w:name w:val="Normal"/>
   </w:style>
 </w:styles>`;
+
+    const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:zoom w:percent="100"/>
+  <w:defaultTabStop w:val="720"/>
+</w:settings>`;
+
+    const fontTableXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:font w:name="Calibri">
+    <w:charset w:val="00"/>
+    <w:family w:val="swiss"/>
+    <w:pitch w:val="variable"/>
+  </w:font>
+  <w:font w:name="Consolas">
+    <w:charset w:val="00"/>
+    <w:family w:val="modern"/>
+    <w:pitch w:val="fixed"/>
+  </w:font>
+</w:fonts>`;
 
     const numberingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -607,6 +631,7 @@ ${linkRels}
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
 </Relationships>`;
 
     const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -616,7 +641,10 @@ ${linkRels}
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
   <Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
+  <Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
+  <Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/>
   <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+  <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
 </Types>`;
 
     const corePropsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -626,14 +654,23 @@ ${linkRels}
   <dc:creator>${xmlEscape(author)}</dc:creator>
 </cp:coreProperties>`;
 
+    const appPropsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">
+  <Application>Microsoft Office Word</Application>
+  <Pages>1</Pages>
+</Properties>`;
+
     return createZip([
       { name: "[Content_Types].xml", content: contentTypesXml },
       { name: "_rels/.rels", content: rootRelsXml },
       { name: "docProps/core.xml", content: corePropsXml },
+      { name: "docProps/app.xml", content: appPropsXml },
       { name: "word/document.xml", content: documentXml },
       { name: "word/_rels/document.xml.rels", content: documentRelsXml },
       { name: "word/styles.xml", content: stylesXml },
       { name: "word/numbering.xml", content: numberingXml },
+      { name: "word/settings.xml", content: settingsXml },
+      { name: "word/fontTable.xml", content: fontTableXml },
     ]);
   }
 }
