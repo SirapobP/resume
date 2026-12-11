@@ -1,6 +1,7 @@
 import { watch } from "node:fs";
 import { join } from "node:path";
 import { buildResume } from "./builder";
+import { exportAtsResumes } from "./export";
 
 const LIVE_RELOAD_SCRIPT = `
 <script>
@@ -16,6 +17,7 @@ const LIVE_RELOAD_SCRIPT = `
 export async function startDevServer(port = 3000): Promise<void> {
   const rootDir = process.cwd();
   const versions = await buildResume(rootDir);
+  await exportAtsResumes(rootDir, { docxOnly: true, silent: true });
 
   const clients = new Set<ReadableStreamDefaultController>();
 
@@ -36,6 +38,7 @@ export async function startDevServer(port = 3000): Promise<void> {
       console.log(`Detected change in ${filename ?? "files"}, rebuilding...`);
       try {
         await buildResume(rootDir);
+        await exportAtsResumes(rootDir, { docxOnly: true, silent: true });
         notifyClients();
       } catch (err) {
         console.error("Build error:", err);

@@ -10,7 +10,11 @@ import { renderVersionNav } from "./components/version-nav";
 import type { ResumeData, SectionConfig, VersionConfig } from "./types/resume";
 import { escapeHtml } from "./utils/html";
 import { loadResumeData } from "./utils/loader";
-import { getVersions, resolveResumeForVersion } from "./utils/versions";
+import {
+  getExportBaseName,
+  getVersions,
+  resolveResumeForVersion,
+} from "./utils/versions";
 
 function renderSectionById(
   section: SectionConfig,
@@ -33,6 +37,18 @@ function renderSectionById(
   }
 }
 
+function toTitleCaseName(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function sanitizeTitleLabel(label: string): string {
+  return label.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
 export async function buildResume(
   rootDir = process.cwd()
 ): Promise<VersionConfig[]> {
@@ -49,9 +65,10 @@ export async function buildResume(
     renderCustomizerClientScript(data),
   ]);
 
-  const basePageTitle = `${escapeHtml(data.profile.name)} | Resume`;
+  const cleanName = toTitleCaseName(data.profile.name);
+  const basePageTitle = `${escapeHtml(cleanName)} - Resume`;
 
-  // 1. Build Static Public Pages for every configured version (index.html, platform.html, backend.html, ...)
+  // 1. Build Static Public Pages for every configured version (index.html, sre.html, ...)
   const versionWrites = versions.map((version) => {
     const resolved = resolveResumeForVersion(data, version);
 
@@ -68,10 +85,10 @@ export async function buildResume(
     const pageTitle =
       version.id === "default"
         ? basePageTitle
-        : `${escapeHtml(resolved.profile.name)} | ${escapeHtml(version.label)} Resume`;
+        : `${escapeHtml(cleanName)} - ${escapeHtml(sanitizeTitleLabel(version.label))} Resume`;
 
-    const versionNav =
-      versions.length > 1 ? renderVersionNav(versions, version.id) : "";
+    const docxHref = `dist/${getExportBaseName(data.profile.name, version)}.docx`;
+    const versionNav = renderVersionNav(versions, version.id, docxHref);
 
     // Always use a function replacement () => value so JS $1 / $& patterns are never corrupted
     const html = indexTemplate

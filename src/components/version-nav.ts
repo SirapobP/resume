@@ -3,11 +3,13 @@ import { escapeAttr, escapeHtml } from "../utils/html";
 
 /**
  * Renders a subtle, print-hidden navigation bar for switching between
- * compiled resume versions, printing to PDF, or opening the Tailoring Studio.
+ * compiled resume versions, downloading the ATS DOCX, printing to PDF,
+ * or opening the Tailoring Studio.
  */
 export function renderVersionNav(
   versions: VersionConfig[],
-  activeVersionId: string
+  activeVersionId: string,
+  docxHref?: string
 ): string {
   const versionLinks = versions
     .map((v) => {
@@ -26,6 +28,17 @@ export function renderVersionNav(
     })
     .join("\n");
 
+  const docxButton = docxHref
+    ? `                <a
+                    href="${escapeAttr(docxHref)}"
+                    download
+                    title="Download ATS-friendly Microsoft Word (.docx) version"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 transition-colors whitespace-nowrap"
+                >
+                    Download DOCX
+                </a>\n`
+    : "";
+
   return `        <nav
             aria-label="Resume versions"
             class="print:hidden mx-auto mt-3 px-3 py-2 bg-white/95 backdrop-blur border border-slate-200/90 shadow-sm rounded-lg flex flex-wrap items-center justify-between gap-2"
@@ -37,8 +50,8 @@ export function renderVersionNav(
                 </span>
 ${versionLinks}
             </div>
-            <div class="flex items-center gap-2">
-                <a
+            <div class="flex flex-wrap items-center gap-2">
+${docxButton}                <a
                     href="customize.html"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-colors whitespace-nowrap"
                 >

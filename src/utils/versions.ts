@@ -14,6 +14,37 @@ export const DEFAULT_VERSION: VersionConfig = {
   output: "index.html",
 };
 
+function toFileSlug(text: string): string {
+  return text
+    .trim()
+    .replace(/[\\/:*?"<>|]+/g, " ")
+    .replace(/\s+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_|_$/g, "");
+}
+
+function toTitleCaseSlug(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join("_");
+}
+
+/**
+ * Returns the canonical ATS-safe base filename (without extension) for a given version,
+ * e.g. "Sirapob_Phasut_Resume" or "Sirapob_Phasut_Platform_SRE_Resume".
+ */
+export function getExportBaseName(
+  profileName: string,
+  version: VersionConfig
+): string {
+  const nameSlug = toTitleCaseSlug(profileName);
+  return version.id === "default"
+    ? `${nameSlug}_Resume`
+    : `${nameSlug}_${toFileSlug(version.label)}_Resume`;
+}
+
 /**
  * Returns the configured list of resume versions, falling back to a single
  * default version targeting index.html when none are specified in config.toml.

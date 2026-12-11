@@ -1,0 +1,5 @@
+# Generated ATS exports (rebuilt automatically in GitHub Pages CI & via `bun run export`)
+dist/
+
+# Local notes / critique drafts
+resume_critique_*.md

@@ -5,6 +5,7 @@
   "scripts": {
     "build": "bun run src/index.ts",
     "dev": "bun run src/index.ts --dev",
-    "serve": "bun run src/index.ts --serve"
+    "serve": "bun run src/index.ts --serve",
+    "export": "bun run src/export.ts"
   }
 }

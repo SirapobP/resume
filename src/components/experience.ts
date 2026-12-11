@@ -42,11 +42,11 @@ export function renderExperience(
 
       return `                                <li class="resume-block${hiddenClass}"${itemAttrs}>
                                     <div
-                                        class="flex flex-row justify-between mb-1 print:mb-0"
+                                        class="flex flex-row items-baseline justify-between mb-1 print:mb-0"
                                     >
                                         <div>
                                             <h3
-                                                class="text-lg font-bold text-gray-800 print:text-base inline"${roleAttrs}
+                                                class="text-lg font-bold text-gray-800 print:text-base print:m-0 inline"${roleAttrs}
                                             >
                                                 ${renderInlineMarkdown(e.role)}
                                             </h3>
@@ -55,7 +55,7 @@ export function renderExperience(
                                             )}</span></span>
                                         </div>
                                         <p
-                                            class="text-sm text-gray-700 print:text-sm font-medium"${periodAttrs}
+                                            class="text-sm text-gray-700 print:text-sm print:m-0 font-medium whitespace-nowrap"${periodAttrs}
                                         >
                                             ${renderInlineMarkdown(e.period)}
                                         </p>

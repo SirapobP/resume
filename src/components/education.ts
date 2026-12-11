@@ -30,18 +30,18 @@ export function renderEducation(
       const instAttrs = interactive ? ` data-edu-institution="${edIdx}"` : "";
       const periodAttrs = interactive ? ` data-edu-period="${edIdx}"` : "";
 
-      const innerBlock = `                            <div class="flex flex-row justify-between">
+      const innerBlock = `                            <div class="flex flex-row items-baseline justify-between">
                                 <p
-                                    class="text-gray-800 font-bold text-lg print:text-base"
+                                    class="text-gray-800 font-bold text-lg print:text-base print:m-0"
                                 >
                                     <span${degAttrs}>${renderInlineMarkdown(ed.degree)}</span>,
                                     <span${instAttrs}>${renderInlineMarkdown(ed.institution)}</span>
                                 </p>
-                                <h4
-                                    class="text-sm text-gray-700 print:text-sm"${periodAttrs}
+                                <p
+                                    class="text-sm text-gray-700 print:text-sm print:m-0 whitespace-nowrap"${periodAttrs}
                                 >
                                     ${renderInlineMarkdown(ed.period)}
-                                </h4>
+                                </p>
                             </div>
                             <ul
                                 class="list-disc pl-5 space-y-1 print:space-y-0 print:text-sm"

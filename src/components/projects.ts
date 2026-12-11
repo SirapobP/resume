@@ -49,15 +49,15 @@ export function renderProjects(
 
       return `                                <li class="resume-block${hiddenClass}"${itemAttrs}>
                                     <div
-                                        class="flex flex-row justify-between mb-2 print:mb-0.5"
+                                        class="flex flex-row items-baseline justify-between mb-2 print:mb-0.5"
                                     >
                                         <h3
-                                            class="text-lg font-bold text-gray-800 print:text-base"${nameAttrs}
+                                            class="text-lg font-bold text-gray-800 print:text-base print:m-0"${nameAttrs}
                                         >
                                             ${renderInlineMarkdown(p.name)}
                                         </h3>
                                         <p
-                                            class="text-sm text-gray-700 print:text-sm"${periodAttrs}
+                                            class="text-sm text-gray-700 print:text-sm print:m-0 whitespace-nowrap"${periodAttrs}
                                         >
                                             ${renderInlineMarkdown(p.period)}
                                         </p>

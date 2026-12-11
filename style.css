@@ -132,8 +132,10 @@ li {
         padding: 0;
         background: white !important;
         color: black !important;
+        font-family: 'Inter', Arial, Helvetica, sans-serif !important;
         font-size: 9pt;
         line-height: 1.28;
+        letter-spacing: normal !important;
     }
     .a4-print {
         width: 100% !important;
@@ -154,10 +156,13 @@ li {
         page-break-after: avoid !important;
         break-after: avoid !important;
     }
-    h2,
-    h3 {
+    h2 {
         margin-top: 0.1rem !important;
         margin-bottom: 0.1rem !important;
+    }
+    h3 {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
     }
     header hr {
         margin-top: 0.25rem !important;

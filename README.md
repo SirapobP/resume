@@ -1,6 +1,6 @@
 # Resume Static Site & JD Tailoring Workbench
 
-A modular, clean, and easily maintainable static resume site and interactive JD tailoring workbench built with **Bun**, **TypeScript**, and **TOML**.
+A modular, clean, and easily maintainable static resume site, interactive JD tailoring workbench, and ATS-native DOCX/PDF exporter built with **Bun**, **TypeScript**, and **TOML**.
 
 ## Project Architecture
 
@@ -17,7 +17,10 @@ resume/
 ├── src/                          # Modular TypeScript compilation engine
 │   ├── index.ts                  # CLI entrypoint (--build, --dev)
 │   ├── builder.ts                # Compiles all versioned static pages and customize.html
+│   ├── export.ts                 # Exports ATS-native DOCX & Word PDFs into dist/
 │   ├── server.ts                 # Dev server with SSE live-reload
+│   ├── exporters/
+│   │   └── docx.ts               # Zero-dependency OpenXML (.docx) resume generator
 │   ├── types/
 │   │   └── resume.ts             # TypeScript interfaces for all TOML files
 │   ├── utils/
@@ -38,6 +41,7 @@ resume/
 ├── templates/
 │   ├── index.html                # Public landing page template
 │   └── customize.html            # Interactive JD Tailoring Workbench template
+├── dist/                         # Generated ATS-ready DOCX & native Word PDFs (`bun run export`)
 ├── assets/                       # Icons & SVGs
 ├── style.css                     # Custom styling & A4 print CSS
 ├── index.html                    # Generated General resume (default)
@@ -74,10 +78,19 @@ Accessible locally at `http://localhost:3000/customize.html` or on GitHub Pages 
 
 ## Quick Commands
 
-### Build Static Files (`index.html`, `sre.html`, `customize.html`)
+### Build Static Web Pages (`index.html`, `sre.html`, `customize.html`)
 ```bash
 bun run build
 ```
+
+### Export ATS-Ready `.docx` & Native Word `.pdf` (`dist/`)
+Generates clean, single-column A4 `.docx` files directly from `content/*.toml` (zero dependencies) and—on Windows with Microsoft Word installed—exports them as native Microsoft Word PDFs (avoiding Chromium `Skia/PDF` ATS parser issues on Indeed/Workday):
+```bash
+bun run export
+```
+Outputs:
+- `dist/Sirapob_Phasut_Resume.docx` & `dist/Sirapob_Phasut_Resume.pdf`
+- `dist/Sirapob_Phasut_Platform_SRE_Resume.docx` & `dist/Sirapob_Phasut_Platform_SRE_Resume.pdf`
 
 ### Start Live-Reload Development Server
 ```bash

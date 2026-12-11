@@ -1,4 +1,4 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Simple workflow for deploying static content to Pages
 name: Deploy static content to Pages
 
 on:
@@ -35,8 +35,10 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Build static resume
-        run: bun run build
+      - name: Build static resume & ATS DOCX downloads
+        run: |
+          bun run build
+          bun run export -- --docx-only
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -44,7 +46,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
+          # Upload entire repository (includes freshly generated dist/*.docx)
           path: '.'
 
       - name: Deploy to GitHub Pages
